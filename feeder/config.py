@@ -6,13 +6,13 @@ import os
 # where the server listens.127.0.0.1 = only this computer can see it.
 # docker sets wizard_host to 0.0.0.0 so the container can be reached.
 HOST = os.environ.get("WIZARD_HOST", "127.0.0.1")
-port = os.environ.get("WIZARD_PORT", 5000)
+PORT = int(os.environ.get("WIZARD_PORT", "8765"))
 
 #folder where the feeder will put its output. This folder is watched by the wizard server.
 OUTPUT_DIR = os.environ.get("WIZARD_OUTPUT", "output")
 
 #How often to refresh everythin, in minutes.
-REFRESH_MINUTES = os.environ.get("WIZARD_REFRESH", "30")
+REFRESH_MINUTES = int(os.environ.get("WIZARD_REFRESH", "30"))
 
 # How many items each widget shows.
 ITEMS_PER_LIST = 6
