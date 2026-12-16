@@ -1,0 +1,27 @@
+; Right-click this file > Show more options > Install, then pick the scheme in Mouse settings.
+[Version]
+signature="$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur
+AddReg    = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"%CUR_DIR%"
+
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,,%10%\%CUR_DIR%\%busy%,%10%\%CUR_DIR%\%busy%,,%10%\%CUR_DIR%\%text%,,,,,,,,,%10%\%CUR_DIR%\%link%"
+
+[Scheme.Cur]
+pointer.cur
+link.cur
+text.cur
+busy.ani
+
+[Strings]
+CUR_DIR     = "Cursors\Wizard Wand Crimson"
+SCHEME_NAME = "Wizard Wand Crimson"
+pointer     = "pointer.cur"
+link        = "link.cur"
+text        = "text.cur"
+busy        = "busy.ani"
