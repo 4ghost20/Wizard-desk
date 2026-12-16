@@ -183,5 +183,5 @@ cython_debug/
 #Wizard Desk
 feeder/output/
 *.tmp
-godot/.godot/
+.godot/
 *.avi
