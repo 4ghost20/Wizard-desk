@@ -2,14 +2,21 @@
 ; Where the feeder lives. Change this to another PC's address to go remote.
 Server=http://127.0.0.1:8765
 
-; Look and feel - change these freely.
+; Fonts: Cinzel for titles, EB Garamond for the stories.
 FontFace=Cinzel
+BodyFace=EB Garamond
 TitleSize=13
 TextSize=10
-Gold=214,176,96,255
-Ink=236,224,198,255
-Dim=160,140,110,255
-Panel=18,12,24,210
+
+; Colours (Red,Green,Blue,Alpha) - Neon Arcane theme
+Gold=232,190,92,255
+Ink=208,214,230,255
+Dim=150,135,200,255
+Panel=20,10,38,220
+Glow=40,190,255,255
+GlowSoft=40,190,255,55
+
+; Widget size in pixels.
 Width=380
 Height=420
 

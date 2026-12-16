@@ -67,7 +67,7 @@ StringIndex={ITEMS * 3 + 1}
 def meters(title, has_tabs):
     text = """
 [StyleItem]
-FontFace=#FontFace#
+FontFace=#BodyFace#
 FontSize=#TextSize#
 FontColor=#Ink#
 AntiAlias=1
@@ -78,12 +78,14 @@ W=(#Width#-36)
 InlineSetting=Color | #Dim#
 InlinePattern=\\n(.*)$
 DynamicVariables=1
-MouseOverAction=[!SetOption #CURRENTSECTION# FontColor "#Gold#"][!UpdateMeter #CURRENTSECTION#][!Redraw]
+MouseOverAction=[!SetOption #CURRENTSECTION# FontColor "#Glow#"][!UpdateMeter #CURRENTSECTION#][!Redraw]
 MouseLeaveAction=[!SetOption #CURRENTSECTION# FontColor "#Ink#"][!UpdateMeter #CURRENTSECTION#][!Redraw]
 
 [MeterBack]
 Meter=Shape
-Shape=Rectangle 0,0,#Width#,#Height#,12 | Fill Color #Panel# | StrokeWidth 1.5 | Stroke Color #Gold#
+Shape=Rectangle 1,1,(#Width#-2),(#Height#-2),14 | Fill Color 0,0,0,0 | StrokeWidth 5 | Stroke Color #GlowSoft#
+Shape2=Rectangle 3,3,(#Width#-6),(#Height#-6),12 | Fill Color #Panel# | StrokeWidth 1.5 | Stroke Color #Glow#
+Shape3=Line 18,42,(#Width#-18),42 | StrokeWidth 1 | Stroke Color #Gold#
 """
     text += f"""
 [MeterTitle]
@@ -94,6 +96,7 @@ FontSize=#TitleSize#
 FontColor=#Gold#
 StringStyle=Bold
 AntiAlias=1
+InlineSetting=Shadow | 0 | 0 | 6 | #Glow#
 X=18
 Y=14
 """
