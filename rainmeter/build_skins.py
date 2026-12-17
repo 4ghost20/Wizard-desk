@@ -15,7 +15,7 @@ SKINS = {
 }
 
 TABS = [("KE", "kenya"), ("AF", "africa"), ("WORLD", "world"), ("EU", "europe"),
-        ("ASIA", "asia"), ("AM", "americas"), ("GAME", "gaming")]
+        ("ASIA", "asia"), ("AM", "americas"), ("BIZ", "business"), ("GAME", "gaming")]
 
 
 def header(title, has_tabs):
@@ -45,6 +45,7 @@ URL=#Server#/{file_name}.txt
 RegExp={pattern}
 UpdateRate=600
 CodePage=65001
+ForceReload=1
 """
     for n in range(1, ITEMS + 1):
         first = (n - 1) * 3

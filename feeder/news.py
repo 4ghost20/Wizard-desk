@@ -17,6 +17,9 @@ def read_feed(raw_bytes):
     for item in root.iter("item"):
         title = item.findtext("title") or ""
         link = item.findtext("link") or ""
+        # Google News adds " - Source Name" to the end of every title; cut it off.
+        if "news.google.com" in link and " - " in title:
+            title = title.rsplit(" - ", 1)[0]
         items.append({"title": title.strip(), "link": link.strip()})
 
     # Some feeds are Atom: <entry><title>..</title><link href=".."/></entry>
@@ -32,23 +35,27 @@ def read_feed(raw_bytes):
 
 
 def get_region(region):
-    """Collect headlines from every feed in one region."""
-    all_items = []
+    """Collect headlines from every feed in one region, taking turns between feeds."""
+    per_feed = []
     for url in config.NEWS_FEEDS[region]:
         try:
             items = read_feed(download(url))
             print(f"  {region}: {len(items)} items from {url}")
-            all_items.extend(items[: config.ITEMS_PER_LIST])
+            per_feed.append(items)
         except Exception as error:
             print(f"  {region}: FAILED {url} ({error})")
 
-    # Drop empty and repeated headlines.
+    # Take item 1 from every feed, then item 2 from every feed, and so on,
+    # so each source gets a fair share of the list.
     seen = set()
     result = []
-    for item in all_items:
-        if item["title"] and item["title"] not in seen:
-            seen.add(item["title"])
-            result.append(item)
+    for position in range(config.ITEMS_PER_LIST):
+        for items in per_feed:
+            if position < len(items):
+                item = items[position]
+                if item["title"] and item["title"] not in seen:
+                    seen.add(item["title"])
+                    result.append(item)
     return result[: config.ITEMS_PER_LIST]
 
 

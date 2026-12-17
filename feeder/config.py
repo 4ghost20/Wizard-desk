@@ -1,17 +1,17 @@
-#config.py - every setting for the feeder lives here.
-#change values in this file, not in the other files
+# config.py - every setting for the feeder lives here.
+# Change values in this file, not in the other files.
 
-import os 
+import os
 
-# where the server listens.127.0.0.1 = only this computer can see it.
-# docker sets wizard_host to 0.0.0.0 so the container can be reached.
+# Where the server listens. 127.0.0.1 = only this computer can see it.
+# Docker sets WIZARD_HOST to 0.0.0.0 so the container can be reached.
 HOST = os.environ.get("WIZARD_HOST", "127.0.0.1")
 PORT = int(os.environ.get("WIZARD_PORT", "8765"))
 
-#folder where the feeder will put its output. This folder is watched by the wizard server.
+# Folder where the finished text files are written.
 OUTPUT_DIR = os.environ.get("WIZARD_OUTPUT", "output")
 
-#How often to refresh everythin, in minutes.
+# How often to refresh everything, in minutes.
 REFRESH_MINUTES = int(os.environ.get("WIZARD_REFRESH", "30"))
 
 # How many items each widget shows.
@@ -20,16 +20,27 @@ ITEMS_PER_LIST = 6
 # Longest headline before it gets cut short.
 MAX_TITLE_LENGTH = 60
 
+# Google News search limited to one website - for sites without their own RSS feed.
+# {} is replaced by the website's address, e.g. GOOGLE_NEWS.format("reuters.com")
+GOOGLE_NEWS = "https://news.google.com/rss/search?q=site:{}+when:2d&hl=en-KE&gl=KE&ceid=KE:en"
+
 # News feeds grouped by region. Add or remove links freely.
 NEWS_FEEDS = {
     "kenya": [
-        "https://capitalfm.africa/news/feed/",
+        "https://nation.africa/kenya/rss.xml",
+        GOOGLE_NEWS.format("citizen.digital"),
         "https://www.standardmedia.co.ke/rss/headlines.php",
+        "https://capitalfm.africa/news/feed/",
+    ],
+    "business": [
+        "https://www.businessdailyafrica.com/service/rss/bd/1939132/feed.rss",
+        GOOGLE_NEWS.format("businessdailyafrica.com"),
     ],
     "africa": [
         "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
     ],
     "world": [
+        GOOGLE_NEWS.format("reuters.com"),
         "https://feeds.bbci.co.uk/news/world/rss.xml",
         "https://www.aljazeera.com/xml/rss/all.xml",
     ],

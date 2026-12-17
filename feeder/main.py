@@ -39,7 +39,11 @@ def refresh_forever():
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass  # don't print a line for every widget request
-
+    
+    def end_headers(self):
+        # Tell every reader (Rainmeter, browsers) never to keep an old copy.
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
 
 def serve():
     handler = functools.partial(QuietHandler, directory=config.OUTPUT_DIR)
